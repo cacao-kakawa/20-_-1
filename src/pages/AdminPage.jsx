@@ -229,9 +229,14 @@ function AdminPage() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 py-8">
       <header className="flex items-center justify-between">
         <h1 className="font-heading text-xl font-semibold">관리자</h1>
-        <Button type="button" variant="ghost" size="sm" onClick={signOut}>
-          로그아웃
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button type="button" variant="ghost" size="sm" asChild>
+            <Link to="/">홈으로</Link>
+          </Button>
+          <Button type="button" variant="ghost" size="sm" onClick={signOut}>
+            로그아웃
+          </Button>
+        </div>
       </header>
 
       <Tabs defaultValue={location.state?.tab ?? 'orders'}>
