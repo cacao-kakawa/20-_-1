@@ -1,6 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { menu } from '@/data/menu'
 import cacaoGoldImg from '@/assets/cacao-gold.png'
 import MenuCard from '@/components/MenuCard'
 import { Button } from '@/components/ui/button'
@@ -13,12 +12,36 @@ import { supabase } from '@/lib/supabase'
 function OrderPage() {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const [menu, setMenu] = useState([])
+  const [menuLoading, setMenuLoading] = useState(true)
+  const [menuError, setMenuError] = useState('')
   const [cart, setCart] = useState([])
   const [pickupTime, setPickupTime] = useState('')
   const [message, setMessage] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
+  useEffect(() => {
+    const fetchMenu = async () => {
+      setMenuLoading(true)
+      setMenuError('')
+
+      const { data, error } = await supabase.from('menu').select('*').order('id')
+
+      if (error) {
+        setMenuError(error.message)
+      } else {
+        setMenu(data)
+      }
+
+      setMenuLoading(false)
+    }
+
+    fetchMenu()
+  }, [])
+
   const addToCart = (menuItem) => {
+    if (menuItem.is_sold_out) return
+
     setCart((prev) => {
       const existing = prev.find((item) => item.id === menuItem.id)
       if (existing) {
@@ -124,11 +147,18 @@ function OrderPage() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">
         <section className="flex flex-col gap-4">
           <h2 className="font-heading text-lg font-medium">오늘의 메뉴</h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {menu.map((item) => (
-              <MenuCard key={item.id} menuItem={item} onAdd={addToCart} />
-            ))}
-          </div>
+
+          {menuError && <p className="text-sm text-destructive">{menuError}</p>}
+
+          {menuLoading ? (
+            <p className="text-sm text-muted-foreground">메뉴를 불러오는 중...</p>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {menu.map((item) => (
+                <MenuCard key={item.id} menuItem={item} onAdd={addToCart} />
+              ))}
+            </div>
+          )}
         </section>
       </main>
 

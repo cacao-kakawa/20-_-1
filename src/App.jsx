@@ -3,6 +3,7 @@ import OrderPage from '@/pages/OrderPage'
 import AuthPage from '@/pages/AuthPage'
 import MyOrdersPage from '@/pages/MyOrdersPage'
 import AdminPage from '@/pages/AdminPage'
+import MenuNewPage from '@/pages/MenuNewPage'
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/my" element={<MyOrdersPage />} />
         <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin/menu/new" element={<MenuNewPage />} />
       </Routes>
     </BrowserRouter>
   )

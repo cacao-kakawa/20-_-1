@@ -13,6 +13,8 @@ React 기초 학습을 위한 실습 프로젝트. 손님이 메뉴를 담아 �
 - Tailwind CSS + shadcn/ui 사용
 - Supabase (Auth + Database) 사용, 백엔드는 Supabase RLS로 처리
 - 경로 별칭(@/)은 jsconfig.json + vite.config.js 기준으로 설정
+- menu 테이블의 insert/update/delete는 항상 사장 이메일(a@aaa.com) 권한 체크를 거쳐야 하고,
+  손님(비로그인 포함)은 select만 가능해야 한다 — RLS 정책에서 보장하며, 프론트엔드 체크만으로 대체 금지
 
 ## 범위 규칙
 - 회원가입(signUp) + 로그인(signInWithPassword) 모두 구현 — shadcn Tabs로 전환
@@ -24,7 +26,7 @@ React 기초 학습을 위한 실습 프로젝트. 손님이 메뉴를 담아 �
 
 ## 코드 스타일
 - 컴포넌트 단위로 pages/ 폴더에 분리
-- 데이터(메뉴 등)는 data/ 폴더로 분리
+- 메뉴 데이터는 data/ 폴더 정적 파일이 아니라 Supabase menu 테이블에서 조회
 
 ## 대화 규칙
 - 비밀번호 직접 저장/비교 코드 금지 (Supabase Auth 메서드만 사용)
