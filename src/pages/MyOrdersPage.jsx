@@ -61,30 +61,34 @@ function MyOrdersPage() {
   }, [authLoading, user, navigate])
 
   if (authLoading || loading) {
-    return <p>불러오는 중...</p>
+    return <p className="p-6 text-sm text-muted-foreground">불러오는 중...</p>
   }
 
   return (
-    <div>
-      <h1>내 주문</h1>
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-6 py-8">
+      <h1 className="font-heading text-xl font-semibold">내 주문</h1>
 
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
 
       {orders.length === 0 ? (
-        <p>주문 내역이 없습니다</p>
+        <p className="text-sm text-muted-foreground">주문 내역이 없습니다</p>
       ) : (
-        <ul>
+        <ul className="flex flex-col gap-4">
           {orders.map((order) => (
             <li key={order.id}>
               <Card>
                 <CardHeader>
-                  <CardTitle>{order.items}</CardTitle>
+                  <CardTitle className="whitespace-pre-line">{order.items}</CardTitle>
                   <CardDescription>
                     {new Date(order.created_at).toLocaleString('ko-KR')}
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <p>{order.total_price?.toLocaleString()}원</p>
+                <CardContent className="flex items-center justify-between">
+                  <p className="font-medium">{order.total_price?.toLocaleString()}원</p>
                   <OrderStatusBadge status={order.status} />
                 </CardContent>
               </Card>
